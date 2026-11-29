@@ -168,3 +168,30 @@ footer a{color:var(--road)}
 .course .cd b{font-weight:600}
 .course a{color:var(--road);font-weight:600;text-decoration:none}
 .course a:hover{text-decoration:underline}
+/* Kết quả nhanh lần trước */
+.rsum{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:5px;padding:6px 9px;border-radius:8px;background:var(--chip,rgba(127,127,127,.08));font-size:12.5px;cursor:pointer;font-variant-numeric:tabular-nums}
+.rsum:hover,.rsum:focus-visible{outline:1px solid var(--line)}
+.rsum .rd{font-weight:700}
+.rsum b{font-weight:600;margin-left:3px}
+.rsum .more{color:var(--muted);font-size:11.5px}
+.sx{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border-radius:4px;margin-right:5px;vertical-align:1px}
+.sx.m{color:#1d5fbf;background:rgba(29,95,191,.12)}
+.sx.f{color:#b8336a;background:rgba(184,51,106,.12)}
+:root[data-mode="dark"] .sx.m{color:#8fb8ff;background:rgba(143,184,255,.14)}
+:root[data-mode="dark"] .sx.f{color:#ff9cc4;background:rgba(255,156,196,.14)}
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.rtabs button,.rtabs span{font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.rtabs .on{background:var(--ink);color:var(--panel);border-color:transparent}
+.rtabs .solo{cursor:default}
+.pod{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.pod{grid-template-columns:1fr}}
+.pcol h5{margin:0 0 4px;font-size:12px}
+.pcol ol{list-style:none;margin:0;padding:0}
+.pcol li{display:flex;align-items:baseline;gap:7px;padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pcol li .nm{flex:1;min-width:0}
+.pcol li b{font-weight:600;white-space:nowrap}
+.pcol .none{margin:0;color:var(--muted);font-size:12.5px}
+.rk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10.5px;font-weight:700;flex:none;background:var(--line);color:var(--ink,inherit)}
+.rk.r1{background:#e8b923;color:#3a2a00}.rk.r2{background:#c3c9d1;color:#20262e}.rk.r3{background:#cd8a4e;color:#2e1600}
+.agt{margin-top:10px}
+.agh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
