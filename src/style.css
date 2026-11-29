@@ -161,3 +161,10 @@ footer a{color:var(--road)}
 .rs-note{color:var(--muted);font-size:11px;margin-top:8px;border-top:1px dashed var(--line);padding-top:5px}
 @media (max-width:520px){.rstats{position:static;margin:8px;max-width:none}}
 .rs-row.big .rs-y{display:none}.rs-row.big{grid-template-columns:1fr auto}.rs-row.big+.rs-sub{margin-left:0}
+
+.course{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;margin-top:6px}
+.course .cl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.course .cd{display:inline-flex;gap:6px;align-items:center;padding:1px 8px;border:1px solid var(--line);border-radius:999px}
+.course .cd b{font-weight:600}
+.course a{color:var(--road);font-weight:600;text-decoration:none}
+.course a:hover{text-decoration:underline}

@@ -36,6 +36,7 @@ Sửa trên web: mở `races.json` → biểu tượng bút chì → sửa → *
 | `status` | `open` đang mở · `closed` hết vé · `tbd` chưa công bố · `est` dự kiến | `"open"` |
 | `org` | Đơn vị tổ chức (bấm trên trang để lọc các giải cùng BTC) | `"VietRace365"` |
 | `link` | Trang đăng ký chính thức | `"https://…"` |
+| `course` | Cung đường theo cự ly: `[{"d":"42K","gpx":"link GPX","map":"link ảnh bản đồ"}]` | BTC thường công bố vài ngày trước race day |
 | `fb` | Fanpage chính thức (chỉ dán trang đã kiểm chứng) | `"https://www.facebook.com/…"` |
 | `note` | Ghi chú ngắn (tiếng Việt) | `"AIMS, hợp săn PR"` |
 | `note_en` | Ghi chú tiếng Anh, để trống thì bản tiếng Anh không hiện | `"AIMS-certified, good for a PB"` |
