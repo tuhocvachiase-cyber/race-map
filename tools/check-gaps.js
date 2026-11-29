@@ -34,31 +34,37 @@ for (const r of j.races) {
   if (!s.name) s.name = r.name;
 }
 
-// 2. Giải nào có lần gần nhất nhưng chưa có mục cho lần kế tiếp?
+// 2. Lần kế tiếp của mỗi giải: lấy lần mới nhất đã biết (đã chạy, sắp chạy hoặc dự kiến),
+//    nếu lần đó + 364 ngày vẫn nằm trong cửa sổ 13 tháng mà chưa có mục → thiếu.
 const missing = [];
 for (const [k, s] of Object.entries(S.series)) {
-  if (s.off || !s.last) continue;
-  const next = j.races.some(r => key(r.id) === k && r.start > s.last);
-  if (next) continue;
-  const nx = addDays(s.last, 364 * (s.every || 1));    // cùng thứ trong tuần, năm sau
+  if (s.off) continue;
+  const rs = j.races.filter(r => key(r.id) === k);
+  let base = s.last, src = null;
+  for (const r of rs) if (!base || r.start > base) { base = r.start; src = r; }
+  if (!base) continue;
+  const nx = addDays(base, 364 * (s.every || 1));    // cùng thứ trong tuần, năm sau
   if (nx > hi) continue;                                 // chưa tới cửa sổ 13 tháng
-  missing.push({ k, s, nx });
+  missing.push({ k, s, nx, base, src });
 }
 missing.sort((a, b) => a.nx.localeCompare(b.nx));
-for (const m of missing) console.log(`THIẾU  ${m.nx}  ${m.s.name}  (lần gần nhất ${m.s.last})  [${m.k}]`);
+for (const m of missing) console.log(`THIẾU  ${m.nx}  ${m.s.name}  (dựa trên lần ${m.base}${m.src ? ' – ' + m.src.status : ''})  [${m.k}]`);
 if (!missing.length) console.log('Không thiếu giải thường niên nào trong cửa sổ.');
 
 if (fix && missing.length) {
-  for (const { k, s, nx } of missing) {
-    const y = s.last.slice(0, 4), dd = s.last.slice(8), mm = s.last.slice(5, 7);
-    const t = s.tpl || {};
+  for (const { k, s, nx, base, src } of missing) {
+    const y = base.slice(0, 4), dd = base.slice(8), mm = base.slice(5, 7);
+    const t = src ? (() => { const o = {}; TPL.forEach(f => { if (src[f] !== undefined && src[f] !== '') o[f] = src[f]; }); return o; })() : (s.tpl || {});
+    const held = !src || (src.status !== 'est' && src.start <= today);   // lần gốc đã thực sự diễn ra?
+    const L = src && src.last ? src.last : (s.res ? { y: +s.last.slice(0, 4), src: s.res, full: s.res, w: [] } : null);
     j.races.push({
       id: `${k}-${nx.slice(0, 4)}`, name: t.name || s.name, start: nx, end: null,
       type: t.type || 'road', kind: t.kind || 'Road', dist: t.dist || '', max: t.max ?? null,
       prov: t.prov || '', region: t.region || 'nam', lat: t.lat, lon: t.lon, status: 'est',
       link: t.link || '', fb: t.fb || '', org: t.org || '',
-      note: `${y} chạy ${dd}/${mm}`, note_en: `Held ${+dd} ${M[+mm - 1]} in ${y}`, course: [],
-      last: { y: +y, src: s.res || '', ...(s.res ? { full: s.res } : {}), w: [] }
+      note: held ? `${y} chạy ${dd}/${mm}` : `Dự kiến theo lịch ${y} (${dd}/${mm}${src.status === 'est' ? ', cũng là ngày dự kiến' : ''})`,
+      note_en: held ? `Held ${+dd} ${M[+mm - 1]} in ${y}` : `Projected from the ${y} date (${+dd} ${M[+mm - 1]}${src.status === 'est' ? ', itself an estimate' : ''})`,
+      course: [], ...(L ? { last: L } : {})
     });
   }
   j.races.sort((a, b) => a.start.localeCompare(b.start));

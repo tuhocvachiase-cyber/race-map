@@ -72,7 +72,7 @@ Một tác vụ Claude theo lịch chạy **sáng thứ Hai hằng tuần**: tra
 ### Chống sót giải thường niên
 
 - `series.json` là **sổ giải thường niên**: mỗi giải (khóa = `id` bỏ đuôi năm, vd `lai-chau-marathon`) lưu ngày tổ chức gần nhất và thông tin mẫu. Sổ này giữ nguyên cả khi mục cũ đã bị xóa khỏi `races.json`.
-- `node tools/check-gaps.js` in ra các giải đã tổ chức năm trước nhưng chưa có mục cho lần kế tiếp trong cửa sổ 13 tháng; thêm `--fix` để tự tạo mục "dự kiến" (cùng thứ trong tuần, năm sau).
+- `node tools/check-gaps.js` lấy lần tổ chức mới nhất đã biết của mỗi giải (đã chạy, sắp chạy hoặc dự kiến); nếu lần đó + 364 ngày vẫn nằm trong cửa sổ 13 tháng mà chưa có mục thì báo thiếu. Thêm `--fix` để tự tạo mục "dự kiến" (cùng thứ trong tuần, năm sau). Nhờ vậy các tháng cuối cửa sổ không bị hụt số giải.
 - Giải đã ngừng tổ chức: đặt `"off": true` trong `series.json`. Giải 2 năm/lần: `"every": 2`.
 - Mỗi tuần tác vụ tự động còn đối chiếu lịch tổng hợp **bestmarathon.vn/race-info** (cả các giải đã diễn ra) để phát hiện giải chưa có trong sổ.
 
