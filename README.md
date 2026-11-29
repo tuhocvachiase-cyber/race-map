@@ -69,6 +69,13 @@ Trang tự tính theo ngày hiện tại: hiện các giải từ **1 tháng tr�
 
 Một tác vụ Claude theo lịch chạy **sáng thứ Hai hằng tuần**: tra cứu giải mới, đổi ngày, trạng thái đăng ký, link/fanpage chính thức, kết quả các giải vừa diễn ra; sửa `races.json`, chạy `node build.js` rồi commit lên nhánh `main`. Mỗi commit tự động có tiêu đề "Cập nhật tự động …" để dễ xem lại hoặc hoàn tác.
 
+### Chống sót giải thường niên
+
+- `series.json` là **sổ giải thường niên**: mỗi giải (khóa = `id` bỏ đuôi năm, vd `lai-chau-marathon`) lưu ngày tổ chức gần nhất và thông tin mẫu. Sổ này giữ nguyên cả khi mục cũ đã bị xóa khỏi `races.json`.
+- `node tools/check-gaps.js` in ra các giải đã tổ chức năm trước nhưng chưa có mục cho lần kế tiếp trong cửa sổ 13 tháng; thêm `--fix` để tự tạo mục "dự kiến" (cùng thứ trong tuần, năm sau).
+- Giải đã ngừng tổ chức: đặt `"off": true` trong `series.json`. Giải 2 năm/lần: `"every": 2`.
+- Mỗi tuần tác vụ tự động còn đối chiếu lịch tổng hợp **bestmarathon.vn/race-info** (cả các giải đã diễn ra) để phát hiện giải chưa có trong sổ.
+
 ## Mã nguồn
 
 - `src/app.js`, `src/style.css`, `src/vn-path.txt`: mã nguồn giao diện và đường viền bản đồ.
