@@ -4,6 +4,8 @@ Bản đồ các giải chạy road, trail và ba môn tại Việt Nam trong 12
 
 **Xem:** https://tuhocvachiase-cyber.github.io/race-map/ · English: https://tuhocvachiase-cyber.github.io/race-map/#en
 
+**Tool video đường chạy (RouteCast):** https://tuhocvachiase-cyber.github.io/race-map/run-video/ — nạp GPX/TCX/FIT từ Strava/COROS, xuất video 3D cho road & trail. Xử lý hoàn toàn trên máy người dùng.
+
 Trang tự chọn tiếng Anh cho trình duyệt không dùng tiếng Việt; nút **EN / VI** ở góc trên để đổi.
 
 ## Khu vực quản trị (sửa ngay trên trang)
